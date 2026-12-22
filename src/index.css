@@ -1,0 +1,259 @@
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f8f6;
+    color: #202b29;
+    min-width: 320px;
+    transition: background-color 0.2s ease;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+
+    background-color: #ffffff;
+    color: #202b29;
+
+    border: 1px solid #e5e9e5;
+    border-radius: 12px;
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+/* =====================================
+   BRANDING
+===================================== */
+
+.branding {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* LOGO */
+
+.logo {
+    display: grid;
+    place-items: center;
+
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+
+    border-radius: 10px;
+    background-color: #dceee8;
+    color: #176b55;
+
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* INTRO */
+
+.intro h1 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.intro p {
+    font-size: 12px;
+    margin: 3px 0 0;
+    color: #82908a;
+}
+
+/* =====================================
+   SEARCH INPUT
+===================================== */
+
+header input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 20px;
+
+    border: 1px solid #e5e9e5;
+    border-radius: 8px;
+    background-color: #f5f7f5;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: #202b29;
+    outline: none;
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+header input:focus {
+    border-color: #176b55;
+}
+
+/* =====================================
+   HEADER BUTTONS
+===================================== */
+
+header button {
+    padding: 12px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #176b55;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+header button:hover {
+    background-color: #125541;
+}
+
+/* =====================================
+   THEME TOGGLE
+===================================== */
+
+header .theme-toggle {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    padding: 0;
+
+    border: 1px solid #e5e9e5;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #202b29;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+header .theme-toggle:hover {
+    background-color: #e9eeeb;
+    transform: rotate(15deg);
+}
+
+/* =====================================
+   HEADER DARK MODE
+===================================== */
+
+.app.dark header {
+    background-color: #2b3935;
+    color: #f7f8f6;
+    border-color: #40514b;
+}
+
+.app.dark .intro h1 {
+    color: #f7f8f6;
+}
+
+.app.dark .intro p {
+    color: #aab9b1;
+}
+
+.app.dark header input {
+    background-color: #202b29;
+    color: #f7f8f6;
+    border-color: #40514b;
+}
+
+.app.dark header input::placeholder {
+    color: #82908a;
+}
+
+.app.dark header input:focus {
+    border-color: #34745e;
+}
+
+.app.dark header .theme-toggle {
+    background-color: #202b29;
+    color: #f7f8f6;
+    border-color: #40514b;
+}
+
+.app.dark header .theme-toggle:hover {
+    background-color: #40514b;
+}
+
+/* =====================================
+   RESPONSIVE HEADER
+===================================== */
+
+@media (max-width: 700px) {
+
+    header {
+        flex-wrap: wrap;
+        margin: 12px;
+        padding: 14px;
+        gap: 14px;
+    }
+
+    .branding {
+        flex: 1;
+    }
+
+    .logo {
+        width: 55px;
+        height: 55px;
+        font-size: 18px;
+    }
+
+    .intro h1 {
+        font-size: 18px;
+    }
+
+    header input {
+        flex-basis: 100%;
+        order: 3;
+    }
+}
+
+@media (max-width: 400px) {
+
+    header {
+        gap: 10px;
+    }
+
+    header button:not(.theme-toggle) {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+body:has(.app.dark) {
+    background-color: #202b29;
+    color: #f7f8f6;
+}
